@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>aleArts — CS2 & FURIA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:ital,wght@0,300;0,400;0,600;0,700;0,800;1,700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --yellow:  #F7D000;
+      --yellow2: #FFE44D;
+      --black:   #060608;
+      --dark:    #0D0D10;
+      --card:    #131317;
+      --card2:   #18181E;
+      --border:  rgba(247,208,0,.12);
+      --white:   #F0F0F5;
+      --muted:   #5A5A6E;
+      --red:     #E8003A;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Barlow', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── SCANLINE NOISE ── */
+    body::after {
+      content: '';
+      position: fixed; inset: 0; z-index: 9999;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0,0,0,.03) 0px,
+        rgba(0,0,0,.03) 1px,
+        transparent 1px,
+        transparent 2px
+      );
+    }
+
+    /* ═══════════════════════════════
+       NAV
+    ═══════════════════════════════ */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 3rem;
+      background: rgba(6,6,8,.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Anton', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: .05em;
+      color: var(--white);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--yellow); }
+    .nav-links {
+      display: flex; align-items: center; gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .85rem; letter-spacing: .2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--muted);
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--yellow); }
+    .nav-cta {
+      background: var(--yellow);
+      color: var(--black) !important;
+      padding: .5rem 1.4rem;
+      border-radius: 3px;
+      font-weight: 700 !important;
+      font-size: .85rem;
+    }
+    .nav-cta:hover { background: var(--yellow2) !important; color: var(--black) !important; }
+    @media(max-width:700px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+    }
+
+    /* ═══════════════════════════════
+       HERO
+    ═══════════════════════════════ */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding: 8rem 2rem 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Grid background */
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(247,208,0,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(247,208,0,.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+    }
+
+    /* Glow center */
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(247,208,0,.08) 0%, transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -60%);
+      pointer-events: none;
+    }
+
+    /* Diagonal accent */
+    .hero-diagonal {
+      position: absolute;
+      width: 100%; height: 4px;
+      background: linear-gradient(90deg, transparent, var(--yellow), transparent);
+      top: calc(50% + 200px);
+      opacity: .15;
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: .6rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .8rem; letter-spacing: .25em;
+      text-transform: uppercase;
+      color: var(--yellow);
+      border: 1px solid rgba(247,208,0,.3);
+      padding: .4rem 1.2rem;
+      border-radius: 2px;
+      margin-bottom: 2rem;
+      position: relative;
+      animation: fadeDown .8s ease both;
+    }
+    .hero-badge::before { content: ''; width: 6px; height: 6px; background: var(--yellow); border-radius: 50%; animation: blink 1.5s infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.2} }
+
+    .hero-title {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(4.5rem, 15vw, 11rem);
+      line-height: .92;
+      letter-spacing: .02em;
+      position: relative;
+      animation: fadeDown .8s .1s ease both;
+    }
+    .hero-title .line1 { display: block; color: var(--white); }
+    .hero-title .line2 {
+      display: block;
+      color: transparent;
+      -webkit-text-stroke: 2px var(--yellow);
+      position: relative;
+    }
+    /* Glitch on line2 */
+    .hero-title .line2::before {
+      content: 'ARTS';
+      position: absolute; left: 0; right: 0;
+      color: var(--red);
+      -webkit-text-stroke: 0;
+      clip-path: polygon(0 45%, 100% 45%, 100% 60%, 0 60%);
+      animation: glitch 5s infinite;
+    }
+    @keyframes glitch {
+      0%,88%,100% { opacity:0; transform:none; }
+      89% { opacity:1; transform: translate(-6px, 0); }
+      91% { opacity:1; transform: translate(5px, 0); }
+      93% { opacity:0; }
+    }
+
+    .hero-desc {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      font-weight: 400;
+      color: var(--muted);
+      max-width: 560px;
+      line-height: 1.6;
+      margin-top: 2rem;
+      position: relative;
+      animation: fadeUp .8s .25s ease both;
+    }
+    .hero-desc strong { color: var(--white); font-weight: 600; }
+
+    .hero-actions {
+      display: flex; flex-wrap: wrap; gap: 1rem;
+      justify-content: center;
+      margin-top: 2.5rem;
+      position: relative;
+      animation: fadeUp .8s .4s ease both;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: .6rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .95rem; font-weight: 700; letter-spacing: .12em;
+      text-transform: uppercase; text-decoration: none;
+      padding: .9rem 2.2rem;
+      border-radius: 3px;
+      transition: transform .2s, box-shadow .2s, background .2s;
+    }
+    .btn:hover { transform: translateY(-3px); }
+    .btn-yellow {
+      background: var(--yellow); color: var(--black);
+      box-shadow: 0 0 0 rgba(247,208,0,0);
+    }
+    .btn-yellow:hover { box-shadow: 0 8px 40px rgba(247,208,0,.35); background: var(--yellow2); }
+    .btn-ghost {
+      background: transparent; color: var(--white);
+      border: 1.5px solid rgba(255,255,255,.15);
+    }
+    .btn-ghost:hover { border-color: var(--yellow); color: var(--yellow); }
+
+    /* Skin giveaway callout */
+    .skin-callout {
+      margin-top: 3rem;
+      display: inline-flex; align-items: center; gap: .8rem;
+      background: rgba(247,208,0,.07);
+      border: 1px solid rgba(247,208,0,.2);
+      border-radius: 4px;
+      padding: .8rem 1.5rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .9rem; letter-spacing: .05em;
+      color: var(--muted);
+      animation: fadeUp .8s .5s ease both;
+      position: relative;
+    }
+    .skin-callout .knife { font-size: 1.3rem; filter: drop-shadow(0 0 6px var(--yellow)); }
+    .skin-callout strong { color: var(--yellow); }
+
+    /* ═══════════════════════════════
+       STATS BANNER
+    ═══════════════════════════════ */
+    .stats {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--dark);
+      display: flex; flex-wrap: wrap;
+    }
+    .stat {
+      flex: 1; min-width: 150px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      border-right: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+    .stat:last-child { border-right: none; }
+    .stat::before {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--yellow);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .4s;
+    }
+    .stat:hover::before { transform: scaleX(1); }
+    .stat-num {
+      font-family: 'Anton', sans-serif;
+      font-size: 3.2rem; line-height: 1;
+      color: var(--yellow);
+    }
+    .stat-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .75rem; letter-spacing: .2em;
+      text-transform: uppercase; color: var(--muted);
+      margin-top: .4rem;
+    }
+
+    /* ═══════════════════════════════
+       ABOUT
+    ═══════════════════════════════ */
+    .about {
+      max-width: 1200px; margin: 0 auto;
+      padding: 8rem 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    @media(max-width:800px) { .about { grid-template-columns:1fr; gap:3rem; padding:5rem 1.5rem; } }
+
+    .about-visual { position: relative; }
+    .about-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      position: relative;
+      aspect-ratio: .85;
+    }
+    /* Yellow corner accents */
+    .about-card::before, .about-card::after {
+      content: '';
+      position: absolute;
+      width: 30px; height: 30px;
+      z-index: 2;
+    }
+    .about-card::before {
+      top: 0; left: 0;
+      border-top: 2px solid var(--yellow);
+      border-left: 2px solid var(--yellow);
+    }
+    .about-card::after {
+      bottom: 0; right: 0;
+      border-bottom: 2px solid var(--yellow);
+      border-right: 2px solid var(--yellow);
+    }
+    .about-card-inner {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 1.5rem;
+    }
+    /* Avatar circle */
+    .avatar-ring {
+      width: 160px; height: 160px;
+      border-radius: 50%;
+      border: 3px solid var(--yellow);
+      box-shadow: 0 0 0 8px rgba(247,208,0,.08), 0 0 40px rgba(247,208,0,.15);
+      background: var(--card2);
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+      font-family: 'Anton', sans-serif;
+      font-size: 3.5rem;
+      color: var(--yellow);
+      position: relative;
+    }
+    .avatar-ring::after {
+      content: '';
+      position: absolute; inset: -3px;
+      border-radius: 50%;
+      border: 3px solid transparent;
+      border-top-color: var(--yellow2);
+      animation: spin 3s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .about-name-tag {
+      font-family: 'Anton', sans-serif;
+      font-size: 2.2rem;
+      letter-spacing: .05em;
+    }
+    .about-name-tag span { color: var(--yellow); }
+
+    .about-handle {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .85rem; letter-spacing: .2em;
+      color: var(--muted); text-transform: uppercase;
+      margin-top: -.5rem;
+    }
+
+    .verified-badge {
+      display: inline-flex; align-items: center; gap: .4rem;
+      background: rgba(247,208,0,.1);
+      border: 1px solid rgba(247,208,0,.25);
+      border-radius: 20px;
+      padding: .3rem .9rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .75rem; letter-spacing: .15em;
+      color: var(--yellow);
+      text-transform: uppercase;
+    }
+
+    /* Floating badge top right */
+    .furia-badge {
+      position: absolute;
+      top: 1.5rem; right: 1.5rem;
+      background: var(--black);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: .5rem .8rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .75rem; letter-spacing: .15em; color: var(--muted);
+      text-transform: uppercase;
+      z-index: 3;
+    }
+    .furia-badge strong { color: var(--yellow); display: block; font-family: 'Anton', sans-serif; font-size: 1rem; }
+
+    /* About text side */
+    .section-eyebrow {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .75rem; letter-spacing: .35em; color: var(--yellow);
+      text-transform: uppercase;
+      display: flex; align-items: center; gap: .7rem;
+      margin-bottom: 1.2rem;
+    }
+    .section-eyebrow::before { content: ''; width: 28px; height: 1.5px; background: var(--yellow); flex-shrink: 0; }
+
+    .about-title {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(2.8rem, 5vw, 4.2rem);
+      line-height: 1;
+      margin-bottom: 1.8rem;
+    }
+    .about-title em { font-style:normal; color: var(--yellow); }
+
+    .about-text {
+      font-size: 1.05rem; line-height: 1.8;
+      color: rgba(240,240,245,.6);
+    }
+    .about-text + .about-text { margin-top: 1rem; }
+
+    .tags {
+      display: flex; flex-wrap: wrap; gap: .5rem;
+      margin-top: 2rem;
+    }
+    .tag {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .75rem; letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: .35rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      color: var(--muted);
+      background: rgba(255,255,255,.02);
+      transition: border-color .2s, color .2s;
+    }
+    .tag:hover { border-color: var(--yellow); color: var(--yellow); }
+
+    /* ═══════════════════════════════
+       CONTENT SECTION
+    ═══════════════════════════════ */
+    .content-section {
+      background: var(--dark);
+      border-top: 1px solid var(--border);
+      padding: 7rem 2rem;
+    }
+    .content-inner { max-width: 1200px; margin: 0 auto; }
+
+    .section-header {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 2rem; flex-wrap: wrap;
+      margin-bottom: 4rem;
+    }
+    .section-title {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      line-height: 1;
+    }
+    .section-title em { font-style:normal; -webkit-text-stroke:1.5px var(--yellow); color: transparent; }
+
+    .see-all {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .85rem; letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--yellow);
+      text-decoration: none;
+      display: flex; align-items: center; gap: .5rem;
+      border-bottom: 1px solid transparent;
+      transition: border-color .2s;
+      white-space: nowrap;
+      padding-bottom: .2rem;
+    }
+    .see-all:hover { border-color: var(--yellow); }
+
+    /* Video Cards */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .video-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      overflow: hidden;
+      text-decoration: none;
+      color: var(--white);
+      transition: transform .3s, border-color .3s, box-shadow .3s;
+      display: flex; flex-direction: column;
+    }
+    .video-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(247,208,0,.4);
+      box-shadow: 0 12px 40px rgba(0,0,0,.5);
+    }
+
+    .video-thumb {
+      aspect-ratio: 16/9;
+      background: var(--card2);
+      position: relative;
+      overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* Thumbnail style mimicking his thumbnails */
+    .thumb-inner {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .thumb-bg {
+      position: absolute; inset: 0;
+      background: var(--thumb-color, #1a1a2e);
+    }
+    .thumb-title-overlay {
+      position: absolute;
+      top: .6rem; left: .6rem;
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(.7rem, 1.5vw, .9rem);
+      letter-spacing: .04em;
+      color: var(--yellow);
+      text-transform: uppercase;
+      text-shadow: 2px 2px 0 rgba(0,0,0,.8);
+      line-height: 1.1;
+      max-width: 70%;
+    }
+    .thumb-duration {
+      position: absolute; bottom: .5rem; right: .5rem;
+      background: rgba(0,0,0,.85);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .75rem; font-weight: 700;
+      padding: .15rem .4rem; border-radius: 2px;
+      color: var(--white);
+    }
+    .thumb-logo {
+      width: 55px; height: 55px;
+      border-radius: 50%;
+      background: rgba(0,0,0,.6);
+      border: 2px solid rgba(255,255,255,.15);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Anton', sans-serif;
+      font-size: 1.1rem; color: var(--white);
+      position: relative; z-index: 1;
+    }
+    .play-btn {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(0,0,0,.5);
+      opacity: 0;
+      transition: opacity .3s;
+    }
+    .play-btn svg { filter: drop-shadow(0 0 12px var(--yellow)); }
+    .video-card:hover .play-btn { opacity: 1; }
+
+    .video-info { padding: 1.1rem; flex: 1; display: flex; flex-direction: column; gap: .4rem; }
+    .video-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .7rem; letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--yellow);
+    }
+    .video-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1rem; font-weight: 700;
+      line-height: 1.3;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .video-meta {
+      font-size: .8rem; color: var(--muted);
+      margin-top: auto;
+      display: flex; gap: .8rem;
+    }
+
+    /* ═══════════════════════════════
+       FURIA SECTION
+    ═══════════════════════════════ */
+    .furia-section {
+      padding: 7rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .furia-section::before {
+      content: 'FURIA';
+      position: absolute;
+      font-family: 'Anton', sans-serif;
+      font-size: 30vw;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(247,208,0,.04);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .furia-inner { max-width: 900px; margin: 0 auto; position: relative; }
+
+    .furia-title {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(3rem, 7vw, 6rem);
+      line-height: 1;
+      margin-bottom: 1.5rem;
+    }
+    .furia-title span { color: var(--yellow); }
+
+    .furia-text {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.2rem; color: var(--muted);
+      max-width: 600px; margin: 0 auto 3rem;
+      line-height: 1.7;
+    }
+
+    .players-grid {
+      display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center;
+      margin-bottom: 3rem;
+    }
+    .player-chip {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .85rem; letter-spacing: .1em; text-transform: uppercase;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: .6rem 1.2rem;
+      color: var(--white);
+      position: relative;
+      transition: border-color .2s, color .2s, transform .2s;
+    }
+    .player-chip::before { content: '#'; color: var(--yellow); margin-right: .2rem; }
+    .player-chip:hover { border-color: var(--yellow); color: var(--yellow); transform: translateY(-2px); }
+
+    /* ═══════════════════════════════
+       SOCIALS
+    ═══════════════════════════════ */
+    .socials-section {
+      background: var(--dark);
+      border-top: 1px solid var(--border);
+      padding: 7rem 2rem;
+    }
+    .socials-inner { max-width: 1100px; margin: 0 auto; }
+
+    .socials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.2rem;
+      margin-top: 4rem;
+    }
+
+    .social-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2.5rem 2rem;
+      text-decoration: none;
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+      transition: transform .3s, border-color .3s, box-shadow .3s;
+      display: flex; flex-direction: column;
+      gap: 1.2rem;
+    }
+    .social-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--platform-color, var(--yellow));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .35s;
+    }
+    .social-card:hover { transform: translateY(-6px); border-color: rgba(255,255,255,.1); }
+    .social-card:hover::before { transform: scaleX(1); }
+    .social-card:hover { box-shadow: 0 20px 50px rgba(0,0,0,.5); }
+
+    .social-top {
+      display: flex; align-items: flex-start; justify-content: space-between;
+    }
+    .social-icon {
+      width: 50px; height: 50px; border-radius: 50%;
+      background: rgba(255,255,255,.05);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      transition: background .3s;
+    }
+    .social-card:hover .social-icon {
+      background: var(--platform-color, var(--yellow));
+      border-color: transparent;
+    }
+    .social-card:hover .social-icon svg { color: #000; }
+    .social-arrow {
+      font-size: 1.2rem; color: var(--muted);
+      transition: transform .3s, color .3s;
+    }
+    .social-card:hover .social-arrow { transform: translate(3px, -3px); color: var(--platform-color, var(--yellow)); }
+
+    .social-platform {
+      font-family: 'Anton', sans-serif;
+      font-size: 1.6rem; letter-spacing: .04em;
+    }
+    .social-handle {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .85rem; letter-spacing: .08em;
+      color: var(--muted);
+    }
+    .social-desc {
+      font-size: .85rem; color: var(--muted); line-height: 1.5;
+    }
+
+    /* ═══════════════════════════════
+       SKIN CTA
+    ═══════════════════════════════ */
+    .skin-cta {
+      padding: 7rem 2rem;
+      position: relative; overflow: hidden;
+      text-align: center;
+    }
+    .skin-cta::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 70% at 50% 50%, rgba(247,208,0,.07) 0%, transparent 70%);
+    }
+    .skin-cta-inner {
+      max-width: 700px; margin: 0 auto;
+      position: relative;
+      border: 1px solid rgba(247,208,0,.2);
+      border-radius: 8px;
+      padding: 4rem 3rem;
+      background: var(--card);
+    }
+    /* corner decorations */
+    .skin-cta-inner::before, .skin-cta-inner::after {
+      content: '';
+      position: absolute;
+      width: 40px; height: 40px;
+    }
+    .skin-cta-inner::before { top: -1px; left: -1px; border-top: 2px solid var(--yellow); border-left: 2px solid var(--yellow); border-radius: 8px 0 0 0; }
+    .skin-cta-inner::after  { bottom: -1px; right: -1px; border-bottom: 2px solid var(--yellow); border-right: 2px solid var(--yellow); border-radius: 0 0 8px 0; }
+
+    .knife-emoji { font-size: 4rem; display: block; margin-bottom: 1.5rem; filter: drop-shadow(0 0 20px rgba(247,208,0,.4)); animation: float 3s ease-in-out infinite; }
+    @keyframes float { 0%,100%{transform:translateY(0) rotate(-10deg)} 50%{transform:translateY(-12px) rotate(10deg)} }
+
+    .skin-cta-title {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+    .skin-cta-title span { color: var(--yellow); }
+
+    .skin-cta-text {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.1rem; color: var(--muted);
+      margin-bottom: 2.5rem; line-height: 1.6;
+    }
+
+    /* ═══════════════════════════════
+       FOOTER
+    ═══════════════════════════════ */
+    footer {
+      background: var(--black);
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 3rem;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-logo {
+      font-family: 'Anton', sans-serif;
+      font-size: 1.3rem; color: var(--white);
+    }
+    .footer-logo span { color: var(--yellow); }
+    .footer-copy {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .8rem; letter-spacing: .12em; color: var(--muted);
+    }
+    footer a { color: var(--yellow); text-decoration: none; }
+
+    /* ═══════════════════════════════
+       ANIMATIONS
+    ═══════════════════════════════ */
+    @keyframes fadeDown { from{opacity:0;transform:translateY(-20px)} to{opacity:1;transform:none} }
+    @keyframes fadeUp   { from{opacity:0;transform:translateY(20px)}  to{opacity:1;transform:none} }
+
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-delay-1 { transition-delay: .1s; }
+    .reveal-delay-2 { transition-delay: .2s; }
+    .reveal-delay-3 { transition-delay: .3s; }
+    .reveal-delay-4 { transition-delay: .4s; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">ale<span>Arts</span></a>
+    <ul class="nav-links">
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#videos">Vídeos</a></li>
+      <li><a href="#redes">Redes</a></li>
+      <li><a href="https://www.youtube.com/@aleArts" target="_blank" class="nav-cta">YouTube ↗</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-diagonal"></div>
+
+    <div class="hero-badge">🎮 CS2 Content Creator</div>
+
+    <h1 class="hero-title">
+      <span class="line1">ALE</span>
+      <span class="line2">ARTS</span>
+    </h1>
+
+    <p class="hero-desc">
+      Prazer, sou <strong>Alessandro</strong> — criador de conteúdo 100% focado em
+      <strong>Counter-Strike 2</strong>. Highlights, análises e tudo que acontece com a
+      <strong>FURIA</strong> no cenário competitivo.
+    </p>
+
+    <div class="hero-actions">
+      <a href="https://www.youtube.com/@aleArts" target="_blank" class="btn btn-yellow">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.6 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>
+        Ver canal
+      </a>
+      <a href="#sobre" class="btn btn-ghost">Quem sou eu →</a>
+    </div>
+
+    <div class="skin-callout">
+      <span class="knife">🔪</span>
+      <span><strong>Inscreva-se</strong> para ganhar uma skin</span>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat reveal reveal-delay-1">
+      <div class="stat-num">126K</div>
+      <div class="stat-label">Inscritos</div>
+    </div>
+    <div class="stat reveal reveal-delay-2">
+      <div class="stat-num">2.3K</div>
+      <div class="stat-label">Vídeos</div>
+    </div>
+    <div class="stat reveal reveal-delay-3">
+      <div class="stat-num">CS2</div>
+      <div class="stat-label">Foco único</div>
+    </div>
+    <div class="stat reveal reveal-delay-4">
+      <div class="stat-num">BR</div>
+      <div class="stat-label">Conteúdo PT-BR</div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="about" id="sobre">
+    <div class="about-visual reveal">
+      <div class="about-card">
+        <div class="about-card-inner">
+          <div class="avatar-ring">ALE</div>
+          <div class="about-name-tag">Ales<span>sandro</span></div>
+          <div class="about-handle">@aleArts</div>
+          <div class="verified-badge">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>
+            Canal verificado
+          </div>
+        </div>
+        <div class="furia-badge">
+          Focado em<strong>FURIA</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal reveal-delay-2">
+      <div class="section-eyebrow">Sobre o criador</div>
+      <h2 class="about-title">
+        Quem é o<br/><em>Alessandro?</em>
+      </h2>
+      <p class="about-text">
+        aleArts é um dos maiores canais de CS2 em português. Com mais de 126 mil inscritos e 2.300 vídeos, Alessandro cobre de perto tudo que envolve a cena competitiva — com foco especial na <strong style="color:var(--white)">FURIA Esports</strong>.
+      </p>
+      <p class="about-text" style="margin-top:.8rem">
+        Do campeonato ao VAC Shot maluco, passando por momentos insanos de Fallen, Kscerato, Molodoy e ZywOo — se aconteceu no CS2, você viu aqui primeiro.
+      </p>
+      <div class="tags">
+        <span class="tag">Highlights</span>
+        <span class="tag">Análises</span>
+        <span class="tag">FURIA</span>
+        <span class="tag">CS2 Pro</span>
+        <span class="tag">Campeonatos</span>
+        <span class="tag">VAC Shots</span>
+        <span class="tag">PT-BR</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEOS -->
+  <section class="content-section" id="videos">
+    <div class="content-inner">
+      <div class="section-header reveal">
+        <div>
+          <div class="section-eyebrow">Conteúdo recente</div>
+          <h2 class="section-title">Últimos <em>Vídeos</em></h2>
+        </div>
+        <a href="https://www.youtube.com/@aleArts" target="_blank" class="see-all">
+          Ver todos no YouTube ↗
+        </a>
+      </div>
+
+      <div class="video-grid">
+        <a href="https://www.youtube.com/@aleArts" target="_blank" class="video-card reveal reveal-delay-1">
+          <div class="video-thumb">
+            <div class="thumb-bg" style="background: linear-gradient(135deg, #1a0a00, #2d1500)"></div>
+            <div class="thumb-title-overlay">QUARTAS DE FINAL!</div>
+            <div class="thumb-logo">F</div>
+            <div class="thumb-duration">31:12</div>
+            <div class="play-btn">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="#F7D000"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+          </div>
+          <div class="video-info">
+            <span class="video-label">FURIA</span>
+            <div class="video-title">QUARTAS DE FINAL! FURIA x MONGOLZ — MELHORES MOMENTOS</div>
+            <div class="video-meta"><span>778 views</span><span>1 hora atrás</span></div>
+          </div>
+        </a>
+
+        <a href="https://www.youtube.com/@aleArts" target="_blank" class="video-card reveal reveal-delay-2">
+          <div class="video-thumb">
+            <div class="thumb-bg" style="background: linear-gradient(135deg, #001a0a, #002d15)"></div>
+            <div class="thumb-title-overlay">MOLODOY VAC WTF!!! 🤯</div>
+            <div class="thumb-logo">M</div>
+            <div class="thumb-duration">47:16</div>
+            <div class="play-btn">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="#F7D000"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+          </div>
+          <div class="video-info">
+            <span class="video-label">Highlight</span>
+            <div class="video-title">MOLODOY IMPRESSIONOU com VAC SHOT!! 🤯 FURIA x...</div>
+            <div class="video-meta"><span>14K views</span><span>3 dias atrás</span></div>
+          </div>
+        </a>
+
+        <a href="https://www.youtube.com/@aleArts" target="_blank" class="video-card reveal reveal-delay-3">
+          <div class="video-thumb">
+            <div class="thumb-bg" style="background: linear-gradient(135deg, #0a001a, #15002d)"></div>
+            <div class="thumb-title-overlay">FALLEN FLICK BIZARRO!</div>
+            <div class="thumb-logo">FL</div>
+            <div class="thumb-duration">37:13</div>
+            <div class="play-btn">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="#F7D000"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+          </div>
+          <div class="video-info">
+            <span class="video-label">AWP</span>
+            <div class="video-title">FALLEN SURPREENDE GAULES DE AWP! 🔥 FURIA x...</div>
+            <div class="video-meta"><span>9.9K views</span><span>4 dias atrás</span></div>
+          </div>
+        </a>
+
+        <a href="https://www.youtube.com/@aleArts" target="_blank" class="video-card reveal reveal-delay-4">
+          <div class="video-thumb">
+            <div class="thumb-bg" style="background: linear-gradient(135deg, #1a0000, #2d0000)"></div>
+            <div class="thumb-title-overlay">KSCERATO INSANO!!</div>
+            <div class="thumb-logo">K</div>
+            <div class="thumb-duration">48:44</div>
+            <div class="play-btn">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="#F7D000"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+          </div>
+          <div class="video-info">
+            <span class="video-label">FURIA</span>
+            <div class="video-title">KSCERATO BRINCOU NESSE JOGO! 🔥 FURIA x FUT...</div>
+            <div class="video-meta"><span>5.5K views</span><span>5 dias atrás</span></div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FURIA SECTION -->
+  <section class="furia-section">
+    <div class="furia-inner">
+      <div class="section-eyebrow reveal" style="justify-content:center">O canal da pantera</div>
+      <h2 class="furia-title reveal">
+        Torcendo pela<br/><span>FURIA</span>
+      </h2>
+      <p class="furia-text reveal">
+        Cada torneio, cada clutch impossível, cada VAC shot insano — aleArts cobre a trajetória da FURIA com a paixão de quem torce desde sempre.
+      </p>
+      <div class="players-grid reveal">
+        <span class="player-chip">Molodoy</span>
+        <span class="player-chip">FalleN</span>
+        <span class="player-chip">kscerato</span>
+        <span class="player-chip">yuurih</span>
+        <span class="player-chip">chelo</span>
+        <span class="player-chip">ZywOo</span>
+        <span class="player-chip">Gaules</span>
+      </div>
+      <div class="reveal">
+        <a href="https://www.youtube.com/@aleArts" target="_blank" class="btn btn-yellow">
+          Ver highlights da FURIA
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOCIALS -->
+  <section class="socials-section" id="redes">
+    <div class="socials-inner">
+      <div class="reveal">
+        <div class="section-eyebrow">Me acompanha</div>
+        <h2 class="section-title">Redes <em>Sociais</em></h2>
+      </div>
+      <div class="socials-grid">
+
+        <a href="https://www.youtube.com/@aleArts" target="_blank"
+           class="social-card reveal reveal-delay-1" style="--platform-color:#FF0000">
+          <div class="social-top">
+            <div class="social-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.6 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>
+            </div>
+            <span class="social-arrow">↗</span>
+          </div>
+          <div class="social-platform">YouTube</div>
+          <div class="social-handle">@aleArts · 126K inscritos</div>
+          <div class="social-desc">Highlights, análises e os melhores momentos do CS2 e da FURIA.</div>
+        </a>
+
+        <a href="https://www.twitch.tv/alearts2oficial" target="_blank"
+           class="social-card reveal reveal-delay-2" style="--platform-color:#9147FF">
+          <div class="social-top">
+            <div class="social-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M11.64 5.93h1.43v4.28h-1.43m3.93-4.28H17v4.28h-1.43M7 2L3.43 5.57v12.86h4.28V22l3.58-3.57h2.85L20.57 12V2m-1.43 9.29-2.85 2.85h-2.86l-2.5 2.5v-2.5H7.71V3.43h11.43z"/></svg>
+            </div>
+            <span class="social-arrow">↗</span>
+          </div>
+          <div class="social-platform">Twitch</div>
+          <div class="social-handle">alearts2oficial</div>
+          <div class="social-desc">Lives ao vivo com reacts de campeonatos e jogadas ao vivo.</div>
+        </a>
+
+        <a href="https://www.instagram.com/alearts2oficial" target="_blank"
+           class="social-card reveal reveal-delay-3" style="--platform-color:#E1306C">
+          <div class="social-top">
+            <div class="social-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </div>
+            <span class="social-arrow">↗</span>
+          </div>
+          <div class="social-platform">Instagram</div>
+          <div class="social-handle">@alearts2oficial</div>
+          <div class="social-desc">Bastidores, clipes rápidos e atualizações da cena.</div>
+        </a>
+
+        <a href="https://x.com/alearts2oficial" target="_blank"
+           class="social-card reveal reveal-delay-4" style="--platform-color:#1DA1F2">
+          <div class="social-top">
+            <div class="social-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.766l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </div>
+            <span class="social-arrow">↗</span>
+          </div>
+          <div class="social-platform">X / Twitter</div>
+          <div class="social-handle">@alearts2oficial</div>
+          <div class="social-desc">Reações ao vivo, opiniões quentes e novidades em primeira mão.</div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SKIN CTA -->
+  <section class="skin-cta">
+    <div class="skin-cta-inner reveal">
+      <span class="knife-emoji">🔪</span>
+      <h2 class="skin-cta-title">
+        Se inscreve e<br/><span>ganha uma skin</span>
+      </h2>
+      <p class="skin-cta-text">
+        É isso mesmo — inscreva-se no canal, acompanha o Alessandro e concorre às skins que ele sorteia para a comunidade.
+      </p>
+      <a href="https://www.youtube.com/@aleArts?sub_confirmation=1" target="_blank" class="btn btn-yellow">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.6 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>
+        Inscrever agora — é grátis!
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">ale<span>Arts</span></div>
+    <div class="footer-copy">© 2025 <a href="https://www.youtube.com/@aleArts">aleArts</a> · Alessandro · CS2 Content Creator · PT-BR</div>
+  </footer>
+
+  <!-- Intersection Observer -->
+  <script>
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  </script>
+</body>
+</html>
